@@ -14,7 +14,7 @@ Pulls last 24h of items from RSS feeds, ranks and summarizes them in the convers
 
 ## How to run
 
-From the project directory (`~/Personal Projects/newsletter-digest/files`):
+From the `files/` directory of the repo:
 
 ```bash
 source .venv/bin/activate

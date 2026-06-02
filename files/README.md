@@ -2,20 +2,33 @@
 
 Daily tech newsletter aggregator. Fetches RSS, then Claude Code ranks and summarizes in the conversation.
 
-No API key. No email. No SMTP. Just a thin fetcher and a SKILL.md.
+No API key. No email. No SMTP. Just a thin fetcher and a `SKILL.md`.
+
+## How it works
+
+The repo is deliberately split in two halves:
+
+- `digest.py` is a thin RSS fetcher: it parses feeds, filters by a time window, and prints a markdown listing to stdout. No LLM, no email, no API key.
+- `SKILL.md` is the editorial brain: Claude Code reads the fetcher's output and produces the ranked digest in-conversation, following the reader profile, priority order, and output format defined there.
+
+So the pipeline is: `digest.py` (data) → Claude Code reading stdout → ranked digest written per `SKILL.md`.
 
 ## Setup (one-time)
 
+Clone the repo, then from the `files/` directory:
+
 ```bash
-cd "~/Personal Projects/newsletter-digest/files"
+cd newsletter-digest/files
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+The `.venv/` is gitignored, so each clone builds its own.
+
 ## Running
 
-In Claude Code, from this directory, say "run my digest" (or "newsletter digest", "today's tech roundup"). The skill will:
+In Claude Code, from the `files/` directory, say "run my digest" (or "newsletter digest", "today's tech roundup"). The skill will:
 
 1. Run `python digest.py --hours 24`
 2. Read the items from stdout
@@ -30,27 +43,31 @@ python digest.py --hours 48      # after a missed day
 python digest.py --max-items 60  # tighter cap
 ```
 
+## Make it yours
+
+This started as one person's digest, so the defaults reflect that. To adapt it:
+
+- **Reader profile, priorities, output format**: edit `SKILL.md`. The "Reader profile" and "Priorities" sections decide what gets ranked highest and how the prose reads — rewrite them for yourself or your team.
+- **Feeds**: edit `feeds.yaml`. Each entry is `name` / `url` / `category`. Add or remove sources freely; they're picked up on the next run.
+
 ## Headless / scheduled
 
 ```bash
-cd "~/Personal Projects/newsletter-digest/files"
+cd newsletter-digest/files
 claude -p "run my newsletter digest"
 ```
 
 Wire that into launchd or cron if you want it daily.
 
-## Adjusting
-
-- **Add/remove feeds**: edit `feeds.yaml`
-- **Change priorities or output format**: edit the rules in `SKILL.md`
-
 ## Files
 
 ```
-newsletter-digest/files/
-├── SKILL.md          # tells Claude Code how to produce the digest
-├── digest.py         # RSS fetcher (no LLM, no email)
-├── feeds.yaml        # RSS sources
-├── requirements.txt  # feedparser + PyYAML
-└── README.md
+newsletter-digest/
+├── CLAUDE.md             # guidance for Claude Code working in this repo
+└── files/
+    ├── SKILL.md          # tells Claude Code how to produce the digest
+    ├── digest.py         # RSS fetcher (no LLM, no email)
+    ├── feeds.yaml        # RSS sources
+    ├── requirements.txt  # feedparser + PyYAML + certifi
+    └── README.md
 ```
