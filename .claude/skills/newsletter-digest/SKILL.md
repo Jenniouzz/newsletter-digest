@@ -1,11 +1,11 @@
 ---
 name: newsletter-digest
-description: Fetches the last 24 hours of items from a curated list of tech newsletters and HN, then writes a ranked digest in the conversation. Use when the user says "run my digest", "newsletter digest", "what's in my newsletters today", or "today's tech roundup".
+description: Fetches the last 24 hours of items from a curated list of tech newsletters and Hacker News, then writes a ranked digest in the conversation. No external API call, no email. Use when the user says "run my digest", "newsletter digest", "today's tech roundup", or "what's in my newsletters today".
 ---
 
 # Newsletter Digest
 
-Pulls last 24h of items from RSS feeds, ranks and summarizes them in the conversation. No external API call, no email.
+Pulls last 24h of items from RSS feeds, ranks and summarizes them in the conversation. The fetcher (`files/digest.py`) only produces data; this skill is the editorial source of truth for ranking and prose.
 
 ## When to use
 
@@ -14,16 +14,18 @@ Pulls last 24h of items from RSS feeds, ranks and summarizes them in the convers
 
 ## How to run
 
-From the `files/` directory of the repo:
+From the repo root, run the fetcher from the `files/` directory (the venv lives there):
 
 ```bash
+cd files
 source .venv/bin/activate
 python digest.py --hours 24
 ```
 
-First-time setup:
+First-time setup (each clone builds its own venv; `.venv/` is gitignored):
 
 ```bash
+cd files
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -32,6 +34,8 @@ pip install -r requirements.txt
 The script prints a markdown listing of items to stdout. Read it, then write the digest in the conversation following the rules below.
 
 ## Reader profile
+
+> Customize this section for yourself or your team — it decides what ranks highest and how the prose reads.
 
 A growth lead at a B2B SaaS company who also builds open-source tooling and works on AI agent integrations.
 
@@ -80,7 +84,7 @@ Priorities, in order:
 
 ## Adding a feed
 
-Edit `feeds.yaml`:
+Edit `files/feeds.yaml`:
 
 ```yaml
 - name: Source Name

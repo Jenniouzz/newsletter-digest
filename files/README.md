@@ -8,10 +8,10 @@ No API key. No email. No SMTP. Just a thin fetcher and a `SKILL.md`.
 
 The repo is deliberately split in two halves:
 
-- `digest.py` is a thin RSS fetcher: it parses feeds, filters by a time window, and prints a markdown listing to stdout. No LLM, no email, no API key.
-- `SKILL.md` is the editorial brain: Claude Code reads the fetcher's output and produces the ranked digest in-conversation, following the reader profile, priority order, and output format defined there.
+- `files/digest.py` is a thin RSS fetcher: it parses feeds, filters by a time window, and prints a markdown listing to stdout. No LLM, no email, no API key.
+- `.claude/skills/newsletter-digest/SKILL.md` is the editorial brain: Claude Code auto-discovers this skill, reads the fetcher's output, and produces the ranked digest in-conversation, following the reader profile, priority order, and output format defined there.
 
-So the pipeline is: `digest.py` (data) → Claude Code reading stdout → ranked digest written per `SKILL.md`.
+So the pipeline is: `digest.py` (data) → Claude Code reading stdout → ranked digest written per the skill's `SKILL.md`.
 
 ## Setup (one-time)
 
@@ -28,7 +28,7 @@ The `.venv/` is gitignored, so each clone builds its own.
 
 ## Running
 
-In Claude Code, from the `files/` directory, say "run my digest" (or "newsletter digest", "today's tech roundup"). The skill will:
+In Claude Code, opened anywhere inside the cloned repo, say "run my digest" (or "newsletter digest", "today's tech roundup"). The `newsletter-digest` skill is auto-discovered from `.claude/skills/` and will:
 
 1. Run `python digest.py --hours 24`
 2. Read the items from stdout
@@ -47,7 +47,7 @@ python digest.py --max-items 60  # tighter cap
 
 This started as one person's digest, so the defaults reflect that. To adapt it:
 
-- **Reader profile, priorities, output format**: edit `SKILL.md`. The "Reader profile" and "Priorities" sections decide what gets ranked highest and how the prose reads — rewrite them for yourself or your team.
+- **Reader profile, priorities, output format**: edit `.claude/skills/newsletter-digest/SKILL.md`. The "Reader profile" and "Priorities" sections decide what gets ranked highest and how the prose reads — rewrite them for yourself or your team.
 - **Feeds**: edit `feeds.yaml`. Each entry is `name` / `url` / `category`. Add or remove sources freely; they're picked up on the next run.
 
 ## Headless / scheduled
@@ -63,11 +63,12 @@ Wire that into launchd or cron if you want it daily.
 
 ```
 newsletter-digest/
-├── CLAUDE.md             # guidance for Claude Code working in this repo
+├── CLAUDE.md                 # guidance for Claude Code working in this repo
+├── .claude/skills/newsletter-digest/
+│   └── SKILL.md              # the auto-discovered skill: how to rank + write the digest
 └── files/
-    ├── SKILL.md          # tells Claude Code how to produce the digest
-    ├── digest.py         # RSS fetcher (no LLM, no email)
-    ├── feeds.yaml        # RSS sources
-    ├── requirements.txt  # feedparser + PyYAML + certifi
+    ├── digest.py             # RSS fetcher (no LLM, no email)
+    ├── feeds.yaml            # RSS sources
+    ├── requirements.txt      # feedparser + PyYAML + certifi
     └── README.md
 ```
