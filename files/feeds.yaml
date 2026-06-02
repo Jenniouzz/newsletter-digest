@@ -1,0 +1,65 @@
+# Newsletter Digest — Feed List
+# Add/remove freely. Categories are for your reference; ranking happens in the prompt.
+
+feeds:
+  # Daily tech news
+  - name: TLDR Tech
+    url: https://tldr.tech/api/rss/tech
+    category: daily
+
+  - name: TLDR AI
+    url: https://tldr.tech/api/rss/ai
+    category: daily
+
+  - name: TLDR Web Dev
+    url: https://tldr.tech/api/rss/webdev
+    category: daily
+
+  - name: MIT Technology Review
+    url: https://www.technologyreview.com/feed/
+    category: daily
+
+  # Strategic analysis
+  - name: Stratechery (free)
+    url: https://stratechery.com/feed/
+    category: strategy
+
+  - name: Benedict Evans
+    url: https://www.ben-evans.com/benedictevans?format=rss
+    category: strategy
+
+  - name: Platformer
+    url: https://www.platformer.news/feed
+    category: strategy
+
+  # Engineering
+  - name: The Pragmatic Engineer
+    url: https://newsletter.pragmaticengineer.com/feed
+    category: engineering
+
+  - name: Latent Space
+    url: https://www.latent.space/feed
+    category: engineering
+
+  # Product & founders
+  - name: Lenny's Newsletter
+    url: https://www.lennysnewsletter.com/feed
+    category: product
+
+  - name: Newcomer
+    url: https://www.newcomer.co/feed
+    category: product
+
+  # Hacker News (top stories)
+  - name: Hacker News (top)
+    url: https://hnrss.org/frontpage?points=200
+    category: community
+
+  # AI specific
+  - name: Import AI
+    url: https://importai.substack.com/feed
+    category: ai
+
+  - name: Ben's Bites
+    url: https://bensbites.com/feed
+    category: ai
