@@ -63,3 +63,12 @@ feeds:
   - name: Ben's Bites
     url: https://bensbites.com/feed
     category: ai
+
+  - name: The Rundown AI
+    url: https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml
+    category: ai
+
+  # Daily AI/tech news
+  - name: VentureBeat
+    url: https://venturebeat.com/feed/
+    category: daily
